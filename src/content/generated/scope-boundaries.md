@@ -1,10 +1,10 @@
 ---
 title: "Scope boundaries"
 description: "Identity vs vendor scope boundaries and review checklist for the Agent Identity Protocol (agent-identity-protocol)."
-specTag: "v2.3.0"
+specTag: "v2.3.1"
 wireVersion: "2.0"
-releaseDate: "2026-11-23"
-commit: "99f61a91032560753dcffc4f42565db7b6c2e924"
+releaseDate: "2026-11-29"
+commit: "cac8ccd7ffab084af83c5edac0926bb618512560"
 sourcePath: "scope-boundaries.md"
 ---
 

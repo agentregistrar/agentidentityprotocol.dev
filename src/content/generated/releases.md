@@ -1,12 +1,62 @@
 ---
 title: "Release history"
 description: "Release notes and changelog for the Agent Identity Protocol (agent-identity-protocol), newest first."
-specTag: "v2.3.0"
+specTag: "v2.3.1"
 wireVersion: "2.0"
-releaseDate: "2026-11-23"
-commit: "99f61a91032560753dcffc4f42565db7b6c2e924"
+releaseDate: "2026-11-29"
+commit: "cac8ccd7ffab084af83c5edac0926bb618512560"
 sourcePath: "release-notes"
 ---
+
+## Release Notes — Agent Identity Protocol `v2.3.1`
+
+- **Protocol identifier:** `agent-identity-protocol`
+- **Protocol version:** `2.0`
+- **Specification / package version:** `v2.3.1`
+- **Release date:** 2026-11-29
+- **Normative specification:** [`agent-identity-protocol.md`](/spec/v2.3/)
+- **Previous release:** [`release-notes-v2.3.0.md`](/releases/#release-notes--agent-identity-protocol-v230)
+
+`v2.3.1` is a publication patch. The JSON Schema `$id` host moves from
+`docs.agentregistrar.dev/protocol/` to `agentidentityprotocol.dev/schemas/`, which is now the
+canonical home of the schemas. There is no docs-site mirror: the protocol website serves the files
+directly with `Access-Control-Allow-Origin: *`, and the old docs path returns a permanent `308`
+redirect to the AIP URL. There are no wire, protocol, Zod, or JSON-Schema shape changes; the
+`protocol_version` stays `"2.0"` and every existing discovery document remains conformant.
+
+### New schema `$id` URLs
+
+- `https://agentidentityprotocol.dev/schemas/abuse-report.schema.json`
+- `https://agentidentityprotocol.dev/schemas/agent-signup.schema.json`
+- `https://agentidentityprotocol.dev/schemas/attestation-source.schema.json`
+- `https://agentidentityprotocol.dev/schemas/attestation-status.schema.json`
+- `https://agentidentityprotocol.dev/schemas/broker-metadata.schema.json`
+- `https://agentidentityprotocol.dev/schemas/rp-attestation.schema.json`
+- `https://agentidentityprotocol.dev/schemas/signup-receipt.schema.json`
+- `https://agentidentityprotocol.dev/schemas/implementations.schema.json` (source file
+  `registry/implementations.schema.json`; the served filename drops the old `registry-` prefix)
+
+### Scope
+
+- Changed: the `$id` in the eight schema files, the specification header and changelog, the README
+  schema-host sentence, `package.json`, `src/version.ts`, and these release notes.
+- Unchanged: the JSON-Schema shapes, the Zod schemas and validator behaviour, the fixtures, the
+  registry contents, and the wire protocol.
+- The docs site no longer serves or syncs the schema; do not add a local copy there.
+
+---
+
+### Validation evidence
+
+The release gates were run from this repository:
+
+| Check | Command | Result |
+| :--- | :--- | :--- |
+| Typecheck | `pnpm typecheck` | exit `0`, no diagnostics |
+| Build | `pnpm build` | exit `0`, `dist/` rebuilt |
+| Release consistency | `pnpm check:release` | exit `0`, version consistent across package, spec header, release notes, and built CLI |
+| Fixture matrix | `pnpm validate:fixtures` | exit `0`, no failures |
+| Registry | `pnpm validate:registry` | exit `0`, valid |
 
 ## Release Notes — Agent Identity Protocol `v2.3.0`
 
@@ -67,20 +117,20 @@ keyless providers (`keys: []` or unverified) remain 100% conformant for base sig
 
 ### 3. Fixtures
 
-- Existing [`fixtures/broker-metadata.json`](https://github.com/agentregistrar/spec/blob/99f61a91032560753dcffc4f42565db7b6c2e924/fixtures/broker-metadata.json) continues to verify
+- Existing [`fixtures/broker-metadata.json`](https://github.com/agentregistrar/spec/blob/cac8ccd7ffab084af83c5edac0926bb618512560/fixtures/broker-metadata.json) continues to verify
   the omitted-`signup_receipt_endpoint` case.
-- Added [`fixtures/broker-metadata-with-signup-receipt.json`](https://github.com/agentregistrar/spec/blob/99f61a91032560753dcffc4f42565db7b6c2e924/fixtures/broker-metadata-with-signup-receipt.json)
+- Added [`fixtures/broker-metadata-with-signup-receipt.json`](https://github.com/agentregistrar/spec/blob/cac8ccd7ffab084af83c5edac0926bb618512560/fixtures/broker-metadata-with-signup-receipt.json)
   (valid, same-origin HTTPS `signup_receipt_endpoint`).
-- Added [`fixtures/broker-metadata-cross-origin-signup-receipt.json`](https://github.com/agentregistrar/spec/blob/99f61a91032560753dcffc4f42565db7b6c2e924/fixtures/broker-metadata-cross-origin-signup-receipt.json)
+- Added [`fixtures/broker-metadata-cross-origin-signup-receipt.json`](https://github.com/agentregistrar/spec/blob/cac8ccd7ffab084af83c5edac0926bb618512560/fixtures/broker-metadata-cross-origin-signup-receipt.json)
   (valid, cross-origin HTTPS `signup_receipt_endpoint`).
-- Added [`fixtures/invalid-broker-metadata-http-signup-receipt.json`](https://github.com/agentregistrar/spec/blob/99f61a91032560753dcffc4f42565db7b6c2e924/fixtures/invalid-broker-metadata-http-signup-receipt.json)
+- Added [`fixtures/invalid-broker-metadata-http-signup-receipt.json`](https://github.com/agentregistrar/spec/blob/cac8ccd7ffab084af83c5edac0926bb618512560/fixtures/invalid-broker-metadata-http-signup-receipt.json)
   (invalid, non-HTTPS `signup_receipt_endpoint`).
-- Added [`fixtures/invalid-broker-metadata-userinfo-signup-receipt.json`](https://github.com/agentregistrar/spec/blob/99f61a91032560753dcffc4f42565db7b6c2e924/fixtures/invalid-broker-metadata-userinfo-signup-receipt.json)
+- Added [`fixtures/invalid-broker-metadata-userinfo-signup-receipt.json`](https://github.com/agentregistrar/spec/blob/cac8ccd7ffab084af83c5edac0926bb618512560/fixtures/invalid-broker-metadata-userinfo-signup-receipt.json)
   (invalid, URL userinfo in `signup_receipt_endpoint`).
-- Added [`fixtures/invalid-broker-metadata-unknown-property.json`](https://github.com/agentregistrar/spec/blob/99f61a91032560753dcffc4f42565db7b6c2e924/fixtures/invalid-broker-metadata-unknown-property.json)
+- Added [`fixtures/invalid-broker-metadata-unknown-property.json`](https://github.com/agentregistrar/spec/blob/cac8ccd7ffab084af83c5edac0926bb618512560/fixtures/invalid-broker-metadata-unknown-property.json)
   (invalid, unknown 8th property rejected by `additionalProperties: false` / `.strict()`).
-- Updated [`fixtures/expected.json`](https://github.com/agentregistrar/spec/blob/99f61a91032560753dcffc4f42565db7b6c2e924/fixtures/expected.json) and
-  [`fixtures/README.md`](https://github.com/agentregistrar/spec/blob/99f61a91032560753dcffc4f42565db7b6c2e924/fixtures/README.md).
+- Updated [`fixtures/expected.json`](https://github.com/agentregistrar/spec/blob/cac8ccd7ffab084af83c5edac0926bb618512560/fixtures/expected.json) and
+  [`fixtures/README.md`](https://github.com/agentregistrar/spec/blob/cac8ccd7ffab084af83c5edac0926bb618512560/fixtures/README.md).
 
 ---
 
@@ -177,12 +227,12 @@ from `AgentSignupDiscoverySchema` and `signup-receipt.schema.json`:
 
 ### 4. Fixtures
 
-- Added [`fixtures/valid-with-agent-login.json`](https://github.com/agentregistrar/spec/blob/99f61a91032560753dcffc4f42565db7b6c2e924/fixtures/valid-with-agent-login.json) (conformant
+- Added [`fixtures/valid-with-agent-login.json`](https://github.com/agentregistrar/spec/blob/cac8ccd7ffab084af83c5edac0926bb618512560/fixtures/valid-with-agent-login.json) (conformant
   discovery document with HTTPS `endpoints.agent_login`).
-- Added [`fixtures/invalid-agent-login-http.json`](https://github.com/agentregistrar/spec/blob/99f61a91032560753dcffc4f42565db7b6c2e924/fixtures/invalid-agent-login-http.json)
+- Added [`fixtures/invalid-agent-login-http.json`](https://github.com/agentregistrar/spec/blob/cac8ccd7ffab084af83c5edac0926bb618512560/fixtures/invalid-agent-login-http.json)
   (non-conformant discovery document with non-HTTPS `endpoints.agent_login`).
-- Updated [`fixtures/expected.json`](https://github.com/agentregistrar/spec/blob/99f61a91032560753dcffc4f42565db7b6c2e924/fixtures/expected.json) and
-  [`fixtures/README.md`](https://github.com/agentregistrar/spec/blob/99f61a91032560753dcffc4f42565db7b6c2e924/fixtures/README.md).
+- Updated [`fixtures/expected.json`](https://github.com/agentregistrar/spec/blob/cac8ccd7ffab084af83c5edac0926bb618512560/fixtures/expected.json) and
+  [`fixtures/README.md`](https://github.com/agentregistrar/spec/blob/cac8ccd7ffab084af83c5edac0926bb618512560/fixtures/README.md).
 
 ---
 
@@ -366,7 +416,7 @@ No test framework is added (`AGENTS.md`). The manual harnesses were run from thi
 - Normative spec: [`agent-identity-protocol.md`](/spec/v2.3/)
 - Implementation guide: [`implementing-agent-identity-protocol.md`](/implement/)
 - Validator guide: [`validator.md`](/validate/)
-- Fixture matrix: [`fixtures/README.md`](https://github.com/agentregistrar/spec/blob/99f61a91032560753dcffc4f42565db7b6c2e924/fixtures/README.md)
+- Fixture matrix: [`fixtures/README.md`](https://github.com/agentregistrar/spec/blob/cac8ccd7ffab084af83c5edac0926bb618512560/fixtures/README.md)
 - Previous release: [`release-notes-v2.0.0.md`](/releases/#release-notes--agent-identity-v1-v200)
 
 ## Release Notes — `agent-identity-v1` `v2.0.0`
@@ -529,7 +579,7 @@ exists) and follow §1 and §2 above.
 - Normative spec: [`agent-identity-v1.md`](/spec/v2.3/)
 - Implementation guide: [`implementing-agent-identity-v1.md`](/implement/)
 - Validator guide: [`validator.md`](/validate/)
-- Fixture matrix: [`fixtures/README.md`](https://github.com/agentregistrar/spec/blob/99f61a91032560753dcffc4f42565db7b6c2e924/fixtures/README.md)
+- Fixture matrix: [`fixtures/README.md`](https://github.com/agentregistrar/spec/blob/cac8ccd7ffab084af83c5edac0926bb618512560/fixtures/README.md)
 - Previous release: [`release-notes-v1.3.2.md`](/releases/#release-notes--agent-identity-v1-v132)
 
 ## Release Notes — `agent-identity-v1` `v1.3.2`
@@ -626,7 +676,7 @@ Per the repository `AGENTS.md`, the source-first package is published with **npm
 - Normative spec: [`agent-identity-v1.md`](/spec/v2.3/)
 - Implementation guide: [`implementing-agent-identity-v1.md`](/implement/)
 - Validator guide: [`validator.md`](/validate/)
-- Fixture matrix: [`fixtures/README.md`](https://github.com/agentregistrar/spec/blob/99f61a91032560753dcffc4f42565db7b6c2e924/fixtures/README.md)
+- Fixture matrix: [`fixtures/README.md`](https://github.com/agentregistrar/spec/blob/cac8ccd7ffab084af83c5edac0926bb618512560/fixtures/README.md)
 - Previous release: [`release-notes-v1.3.1.md`](/releases/#release-notes--agent-identity-v1-v131)
 
 ## Release Notes — `agent-identity-v1` `v1.3.1`
@@ -727,7 +777,7 @@ Per the repository `AGENTS.md`, the source-first package is published with **npm
 - Scope rulebook: [`scope-boundaries.md`](/scope-boundaries/)
 - Implementation guide: [`implementing-agent-identity-v1.md`](/implement/)
 - Validator guide: [`validator.md`](/validate/)
-- Fixture matrix: [`fixtures/README.md`](https://github.com/agentregistrar/spec/blob/99f61a91032560753dcffc4f42565db7b6c2e924/fixtures/README.md)
+- Fixture matrix: [`fixtures/README.md`](https://github.com/agentregistrar/spec/blob/cac8ccd7ffab084af83c5edac0926bb618512560/fixtures/README.md)
 - Previous release: [`release-notes-v1.3.0.md`](/releases/#release-notes--agent-identity-v1-v130)
 
 ## Release Notes — `agent-identity-v1` `v1.3.0`
@@ -763,7 +813,7 @@ still contains `rp_attestation` is non-conformant, and the validator reports
 | **URI rules** | `attestation.uri` is a stable, absolute HTTPS URL with no userinfo and no fragment (`http://localhost` / `http://127.0.0.1` is the development exception). A `broker` URI origin must be in `issuer_allowlist` (and a trusted broker origin when a trusted list is configured); a `provider` URI origin must be the discovery origin or a subdomain of it. | §5.4 |
 | **Removed carrier** | A document containing `rp_attestation` is non-conformant with the stable reason `rp_attestation_removed`. | §5.2, §14.7 |
 | **Validator** | New conformance checks (`field.attestation.mode`, `field.attestation.uri`, `field.attestation.binding`, `field.rp_attestation`), frozen verification reasons, mode-aware `--json` fields (`mode`, `source_uri`, `expires_at`), and the fixture-only `--source-response` flag. `VALIDATOR_VERSION` and the package version are `1.3.0`. | §19, [`validator.md`](/validate/) |
-| **Fixtures** | The old `valid-attested-*` fixtures are replaced by broker, provider, absent, invalid-mode, relative/HTTP/userinfo/fragment URI, broker/provider wrong host, removed-field, typed `403`/`404`/`410`/`503`, and expired-source rows. | [`fixtures/README.md`](https://github.com/agentregistrar/spec/blob/99f61a91032560753dcffc4f42565db7b6c2e924/fixtures/README.md) |
+| **Fixtures** | The old `valid-attested-*` fixtures are replaced by broker, provider, absent, invalid-mode, relative/HTTP/userinfo/fragment URI, broker/provider wrong host, removed-field, typed `403`/`404`/`410`/`503`, and expired-source rows. | [`fixtures/README.md`](https://github.com/agentregistrar/spec/blob/cac8ccd7ffab084af83c5edac0926bb618512560/fixtures/README.md) |
 
 #### 1.1 Discovery shape
 
@@ -974,9 +1024,9 @@ handshake and the signed artifacts are unchanged, so the `protocol` id stays `ag
 - Discovery schema: [`agent-signup.schema.json`](/schemas/agent-signup.schema.json)
 - Attestation source schema: [`attestation-source.schema.json`](/schemas/attestation-source.schema.json)
 - Attestation schema (unchanged): [`rp-attestation.schema.json`](/schemas/rp-attestation.schema.json)
-- Fixture matrix: [`fixtures/README.md`](https://github.com/agentregistrar/spec/blob/99f61a91032560753dcffc4f42565db7b6c2e924/fixtures/README.md)
-- Registry: [`registry/README.md`](https://github.com/agentregistrar/spec/blob/99f61a91032560753dcffc4f42565db7b6c2e924/registry/README.md),
-  [`registry/implementations.json`](https://github.com/agentregistrar/spec/blob/99f61a91032560753dcffc4f42565db7b6c2e924/registry/implementations.json)
+- Fixture matrix: [`fixtures/README.md`](https://github.com/agentregistrar/spec/blob/cac8ccd7ffab084af83c5edac0926bb618512560/fixtures/README.md)
+- Registry: [`registry/README.md`](https://github.com/agentregistrar/spec/blob/cac8ccd7ffab084af83c5edac0926bb618512560/registry/README.md),
+  [`registry/implementations.json`](https://github.com/agentregistrar/spec/blob/cac8ccd7ffab084af83c5edac0926bb618512560/registry/implementations.json)
 - Previous release: [`release-notes-v1.2.0.md`](/releases/#release-notes--agent-identity-v1-v120)
 
 ## Release Notes — `agent-identity-v1` `v1.2.0`
@@ -1157,9 +1207,9 @@ A breaking change still requires a new `protocol` value and a new discovery path
 - Scope rulebook: [`scope-boundaries.md`](/scope-boundaries/)
 - Implementation guide: [`implementing-agent-identity-v1.md`](/implement/)
 - Validator guide: [`validator.md`](/validate/)
-- Fixture matrix: [`fixtures/README.md`](https://github.com/agentregistrar/spec/blob/99f61a91032560753dcffc4f42565db7b6c2e924/fixtures/README.md)
-- Registry: [`registry/README.md`](https://github.com/agentregistrar/spec/blob/99f61a91032560753dcffc4f42565db7b6c2e924/registry/README.md),
-  [`registry/implementations.json`](https://github.com/agentregistrar/spec/blob/99f61a91032560753dcffc4f42565db7b6c2e924/registry/implementations.json)
+- Fixture matrix: [`fixtures/README.md`](https://github.com/agentregistrar/spec/blob/cac8ccd7ffab084af83c5edac0926bb618512560/fixtures/README.md)
+- Registry: [`registry/README.md`](https://github.com/agentregistrar/spec/blob/cac8ccd7ffab084af83c5edac0926bb618512560/registry/README.md),
+  [`registry/implementations.json`](https://github.com/agentregistrar/spec/blob/cac8ccd7ffab084af83c5edac0926bb618512560/registry/implementations.json)
 - Previous release: [`release-notes-v1.1.0.md`](/releases/#release-notes--agent-identity-v1-v110)
 
 ## Release Notes — `agent-identity-v1` `v1.1.0`
@@ -1259,7 +1309,7 @@ Other valid fixtures are also unchanged: `valid-minimal.json` and `valid-localho
 
 The **`v1.0.0` release evidence remains as history** (see
 [`release-notes-v1.0.0.md`](/releases/#release-notes--agent-identity-v1-v100) §4 and
-[`registry/implementations.json`](https://github.com/agentregistrar/spec/blob/99f61a91032560753dcffc4f42565db7b6c2e924/registry/implementations.json)); the runs above are the `v1.1.0`
+[`registry/implementations.json`](https://github.com/agentregistrar/spec/blob/cac8ccd7ffab084af83c5edac0926bb618512560/registry/implementations.json)); the runs above are the `v1.1.0`
 counterparts. No live **production** origin was validated for this revision.
 
 ### 5. Release record
@@ -1268,7 +1318,7 @@ Per the repository `AGENTS.md`, the source-first package `@agentregistrar/discov
 specification version — `package.json` `version` bumped `1.0.2` → `1.1.0` — and published to npm using
 **trusted publishing (OIDC)** by dispatching `publish.yml` from `main`. No npm token is involved.
 
-- Workflow: [`.github/workflows/publish.yml`](https://github.com/agentregistrar/spec/blob/99f61a91032560753dcffc4f42565db7b6c2e924/.github/workflows/publish.yml) (`workflow_dispatch`) on
+- Workflow: [`.github/workflows/publish.yml`](https://github.com/agentregistrar/spec/blob/cac8ccd7ffab084af83c5edac0926bb618512560/.github/workflows/publish.yml) (`workflow_dispatch`) on
   repository `agentregistrar/spec`, environment `npm-publish`, `id-token: write`.
 - Publish run: [`39168886677`](https://github.com/agentregistrar/spec/actions/runs/39168886677) —
   `Publish package` on `main`, conclusion **success**.
@@ -1296,8 +1346,8 @@ version tracks the specification version.
 - Scope rulebook: [`scope-boundaries.md`](/scope-boundaries/)
 - Implementation guide: [`implementing-agent-identity-v1.md`](/implement/)
 - Validator guide: [`validator.md`](/validate/)
-- Registry: [`registry/README.md`](https://github.com/agentregistrar/spec/blob/99f61a91032560753dcffc4f42565db7b6c2e924/registry/README.md),
-  [`registry/implementations.json`](https://github.com/agentregistrar/spec/blob/99f61a91032560753dcffc4f42565db7b6c2e924/registry/implementations.json)
+- Registry: [`registry/README.md`](https://github.com/agentregistrar/spec/blob/cac8ccd7ffab084af83c5edac0926bb618512560/registry/README.md),
+  [`registry/implementations.json`](https://github.com/agentregistrar/spec/blob/cac8ccd7ffab084af83c5edac0926bb618512560/registry/implementations.json)
 - Previous release: [`release-notes-v1.0.0.md`](/releases/#release-notes--agent-identity-v1-v100)
 
 ## Release Notes — `agent-identity-v1` `v1.0.0`
@@ -1326,8 +1376,8 @@ The release is recorded once the following artifacts agree on the same identity-
 | JSON Schema | [`agent-signup.schema.json`](/schemas/agent-signup.schema.json) | Checked-in schema; the validator reports any divergence from Zod. |
 | Conformance validator | `src/validate-discovery.ts` (`pnpm validate:discovery …`) | Objective conformance check; `validatorVersion` `1.0.0`. |
 | Reference implementation | VaporCloud (reference Relying Party, maintained in the private repository) | Identity-only discovery document + post-signup `context` handoff. |
-| Implementation registry | [`registry/implementations.json`](https://github.com/agentregistrar/spec/blob/99f61a91032560753dcffc4f42565db7b6c2e924/registry/implementations.json) and [`registry/README.md`](https://github.com/agentregistrar/spec/blob/99f61a91032560753dcffc4f42565db7b6c2e924/registry/README.md) | Adoption surface and conformance badge. |
-| Public package | [`package.json`](https://github.com/agentregistrar/spec/blob/99f61a91032560753dcffc4f42565db7b6c2e924/package.json) — `@agentregistrar/discovery` `1.0.0` | Self-contained, source-first distribution of the canonical schema (`src/schema.ts`) and the validator CLI (`src/validate-discovery.ts`); **Apache-2.0**. npm publishing is **pending** (scope reservation only); consume it via this repository or `github:agentregistrar/spec#v1.0.0` (no `bin` entry). |
+| Implementation registry | [`registry/implementations.json`](https://github.com/agentregistrar/spec/blob/cac8ccd7ffab084af83c5edac0926bb618512560/registry/implementations.json) and [`registry/README.md`](https://github.com/agentregistrar/spec/blob/cac8ccd7ffab084af83c5edac0926bb618512560/registry/README.md) | Adoption surface and conformance badge. |
+| Public package | [`package.json`](https://github.com/agentregistrar/spec/blob/cac8ccd7ffab084af83c5edac0926bb618512560/package.json) — `@agentregistrar/discovery` `1.0.0` | Self-contained, source-first distribution of the canonical schema (`src/schema.ts`) and the validator CLI (`src/validate-discovery.ts`); **Apache-2.0**. npm publishing is **pending** (scope reservation only); consume it via this repository or `github:agentregistrar/spec#v1.0.0` (no `bin` entry). |
 
 #### Protocol surface at v1.0.0 (summary)
 
@@ -1396,7 +1446,7 @@ pnpm validate:discovery fixtures/valid-full.json --json
 ```
 
 The same commands and results are recorded per entry in
-[`registry/implementations.json`](https://github.com/agentregistrar/spec/blob/99f61a91032560753dcffc4f42565db7b6c2e924/registry/implementations.json). No live **production** origin has
+[`registry/implementations.json`](https://github.com/agentregistrar/spec/blob/cac8ccd7ffab084af83c5edac0926bb618512560/registry/implementations.json). No live **production** origin has
 been validated; the registry records a local reference-implementation run only, and live validation of
 a hosted implementation is an operational step performed by that implementer.
 
@@ -1412,7 +1462,7 @@ a hosted implementation is an operational step performed by that implementer.
 
 ### 6. Related artifacts
 
-- Adoption surface: [`registry/README.md`](https://github.com/agentregistrar/spec/blob/99f61a91032560753dcffc4f42565db7b6c2e924/registry/README.md) and
-  [`registry/implementations.json`](https://github.com/agentregistrar/spec/blob/99f61a91032560753dcffc4f42565db7b6c2e924/registry/implementations.json).
+- Adoption surface: [`registry/README.md`](https://github.com/agentregistrar/spec/blob/cac8ccd7ffab084af83c5edac0926bb618512560/registry/README.md) and
+  [`registry/implementations.json`](https://github.com/agentregistrar/spec/blob/cac8ccd7ffab084af83c5edac0926bb618512560/registry/implementations.json).
 - New-RP guide: [`implementing-agent-identity-v1.md`](/implement/).
 - Validator guide: [`validator.md`](/validate/).

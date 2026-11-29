@@ -1,10 +1,10 @@
 ---
 title: "Conformance validator"
 description: "Install and run @agentregistrar/discovery to validate Agent Identity Protocol (agent-identity-protocol) discovery documents and attestations."
-specTag: "v2.3.0"
+specTag: "v2.3.1"
 wireVersion: "2.0"
-releaseDate: "2026-11-23"
-commit: "99f61a91032560753dcffc4f42565db7b6c2e924"
+releaseDate: "2026-11-29"
+commit: "cac8ccd7ffab084af83c5edac0926bb618512560"
 sourcePath: "validator.md"
 ---
 
@@ -416,7 +416,7 @@ matrix (including the `attestation` modes, host binding, the removed field, and 
 keyless `keys: []` row), source documents, receipts, abuse reports, status responses, broker metadata
 (including optional `signup_receipt_endpoint` present, omitted, cross-origin, non-HTTPS, userinfo,
 and unknown-property rejection), and provider request/response examples. See
-[`fixtures/README.md`](https://github.com/agentregistrar/spec/blob/99f61a91032560753dcffc4f42565db7b6c2e924/fixtures/README.md).
+[`fixtures/README.md`](https://github.com/agentregistrar/spec/blob/cac8ccd7ffab084af83c5edac0926bb618512560/fixtures/README.md).
 
 ### `pnpm validate:registry [path] [--json]`
 

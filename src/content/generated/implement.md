@@ -1,10 +1,10 @@
 ---
 title: "Implementation guide"
 description: "Relying-party implementation guide for the Agent Identity Protocol (agent-identity-protocol): discovery, assertion verification, receipts, and conformance."
-specTag: "v2.3.0"
+specTag: "v2.3.1"
 wireVersion: "2.0"
-releaseDate: "2026-11-23"
-commit: "99f61a91032560753dcffc4f42565db7b6c2e924"
+releaseDate: "2026-11-29"
+commit: "cac8ccd7ffab084af83c5edac0926bb618512560"
 sourcePath: "implementing-agent-identity-protocol.md"
 ---
 
@@ -314,8 +314,8 @@ The current specification release is recorded in the changelog at
 version into `protocol_version: "2.0"`; see [`release-notes-v2.1.0.md`](/releases/#release-notes--agent-identity-protocol-v210).
 `v2.0.0` introduced URL-hosted terms and keyless RP attestations, with migration notes in
 [`release-notes-v2.0.0.md`](/releases/#release-notes--agent-identity-v1-v200); the `v1.x` release notes record earlier
-releases. The adoption surface is published in [`registry/README.md`](https://github.com/agentregistrar/spec/blob/99f61a91032560753dcffc4f42565db7b6c2e924/registry/README.md) with the
-machine-readable registry in [`registry/implementations.json`](https://github.com/agentregistrar/spec/blob/99f61a91032560753dcffc4f42565db7b6c2e924/registry/implementations.json).
+releases. The adoption surface is published in [`registry/README.md`](https://github.com/agentregistrar/spec/blob/cac8ccd7ffab084af83c5edac0926bb618512560/registry/README.md) with the
+machine-readable registry in [`registry/implementations.json`](https://github.com/agentregistrar/spec/blob/cac8ccd7ffab084af83c5edac0926bb618512560/registry/implementations.json).
 
 - The implementation registry lists only implementations whose discovery document passes the
   validator. Entry criteria: the validator passes, you publish a stable discovery URL, your
@@ -326,7 +326,7 @@ machine-readable registry in [`registry/implementations.json`](https://github.co
 - Record your `discovery_url` and read `audience` / `protocol` from the validator's `--json` output
   (`validator.md` §12).
 - To submit an entry, open a pull request against `registry/implementations.json` with your
-  validator evidence; see [`registry/README.md`](https://github.com/agentregistrar/spec/blob/99f61a91032560753dcffc4f42565db7b6c2e924/registry/README.md) §4. The conformance
+  validator evidence; see [`registry/README.md`](https://github.com/agentregistrar/spec/blob/cac8ccd7ffab084af83c5edac0926bb618512560/registry/README.md) §4. The conformance
   badge snippet and its usage terms are in §5 of the same document.
 
 ---
