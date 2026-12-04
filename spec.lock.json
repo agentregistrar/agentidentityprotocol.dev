@@ -1,8 +1,8 @@
 {
-  "tag": "v2.3.1",
-  "minor": "v2.3",
+  "tag": "v2.4.0",
+  "minor": "v2.4",
   "wire_version": "2.0",
-  "release_date": "2026-11-29",
-  "commit": "cac8ccd7ffab084af83c5edac0926bb618512560",
-  "synced_at": "2026-11-29T19:31:58Z"
+  "release_date": "2026-12-04",
+  "commit": "cc9e54cf00e3c794032816c6bb96afb3af2fe1ee",
+  "synced_at": "2026-12-04T17:45:43Z"
 }

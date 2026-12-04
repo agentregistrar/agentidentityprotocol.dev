@@ -1,17 +1,17 @@
 ---
 title: "Implementation guide"
 description: "Relying-party implementation guide for the Agent Identity Protocol (agent-identity-protocol): discovery, assertion verification, receipts, and conformance."
-specTag: "v2.3.1"
+specTag: "v2.4.0"
 wireVersion: "2.0"
-releaseDate: "2026-11-29"
-commit: "cac8ccd7ffab084af83c5edac0926bb618512560"
+releaseDate: "2026-12-04"
+commit: "cc9e54cf00e3c794032816c6bb96afb3af2fe1ee"
 sourcePath: "implementing-agent-identity-protocol.md"
 ---
 
 # Implementing the Agent Identity Protocol (Relying Party Guide)
 
 - **Status:** Implementation guide for new Relying Parties (RPs). Normative contract:
-  [`agent-identity-protocol.md`](/spec/v2.3/); scope rulebook:
+  [`agent-identity-protocol.md`](/spec/v2.4/); scope rulebook:
   [`scope-boundaries.md`](/scope-boundaries/).
 - **Conformance tool:** `src/validate-discovery.ts` — run with `pnpm validate:discovery`
   ([validator guide](/validate/)).
@@ -19,7 +19,7 @@ sourcePath: "implementing-agent-identity-protocol.md"
   sign up autonomously and accept its Terms of Service, with a verified human owner behind them.
 
 This guide is a checklist, not a replacement for the specification. Where anything here disagrees
-with [`agent-identity-protocol.md`](/spec/v2.3/), the specification wins.
+with [`agent-identity-protocol.md`](/spec/v2.4/), the specification wins.
 
 ---
 
@@ -309,13 +309,13 @@ under `--verify-attestation`.
 ## 8. Adoption / registry conventions
 
 The current specification release is recorded in the changelog at
-[`agent-identity-protocol.md`](/spec/v2.3/) §1.2, with matching release notes in
+[`agent-identity-protocol.md`](/spec/v2.4/) §1.2, with matching release notes in
 `release-notes-v*.md`. `v2.1.0` renamed the protocol to the Agent Identity Protocol and split the wire
 version into `protocol_version: "2.0"`; see [`release-notes-v2.1.0.md`](/releases/#release-notes--agent-identity-protocol-v210).
 `v2.0.0` introduced URL-hosted terms and keyless RP attestations, with migration notes in
 [`release-notes-v2.0.0.md`](/releases/#release-notes--agent-identity-v1-v200); the `v1.x` release notes record earlier
-releases. The adoption surface is published in [`registry/README.md`](https://github.com/agentregistrar/spec/blob/cac8ccd7ffab084af83c5edac0926bb618512560/registry/README.md) with the
-machine-readable registry in [`registry/implementations.json`](https://github.com/agentregistrar/spec/blob/cac8ccd7ffab084af83c5edac0926bb618512560/registry/implementations.json).
+releases. The adoption surface is published in [`registry/README.md`](https://github.com/agentregistrar/spec/blob/cc9e54cf00e3c794032816c6bb96afb3af2fe1ee/registry/README.md) with the
+machine-readable registry in [`registry/implementations.json`](https://github.com/agentregistrar/spec/blob/cc9e54cf00e3c794032816c6bb96afb3af2fe1ee/registry/implementations.json).
 
 - The implementation registry lists only implementations whose discovery document passes the
   validator. Entry criteria: the validator passes, you publish a stable discovery URL, your
@@ -326,7 +326,7 @@ machine-readable registry in [`registry/implementations.json`](https://github.co
 - Record your `discovery_url` and read `audience` / `protocol` from the validator's `--json` output
   (`validator.md` §12).
 - To submit an entry, open a pull request against `registry/implementations.json` with your
-  validator evidence; see [`registry/README.md`](https://github.com/agentregistrar/spec/blob/cac8ccd7ffab084af83c5edac0926bb618512560/registry/README.md) §4. The conformance
+  validator evidence; see [`registry/README.md`](https://github.com/agentregistrar/spec/blob/cc9e54cf00e3c794032816c6bb96afb3af2fe1ee/registry/README.md) §4. The conformance
   badge snippet and its usage terms are in §5 of the same document.
 
 ---

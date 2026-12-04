@@ -1,10 +1,10 @@
 ---
 title: "Conformance validator"
 description: "Install and run @agentregistrar/discovery to validate Agent Identity Protocol (agent-identity-protocol) discovery documents and attestations."
-specTag: "v2.3.1"
+specTag: "v2.4.0"
 wireVersion: "2.0"
-releaseDate: "2026-11-29"
-commit: "cac8ccd7ffab084af83c5edac0926bb618512560"
+releaseDate: "2026-12-04"
+commit: "cc9e54cf00e3c794032816c6bb96afb3af2fe1ee"
 sourcePath: "validator.md"
 ---
 
@@ -18,7 +18,7 @@ sourcePath: "validator.md"
 - **Version:** the package version comes from `package.json`. Run
   `npx @agentregistrar/discovery --version` or read `validatorVersion` in the `--json` output; do not
   pin a patch version in this guide.
-- **Normative references:** [`agent-identity-protocol.md`](/spec/v2.3/),
+- **Normative references:** [`agent-identity-protocol.md`](/spec/v2.4/),
   [`scope-boundaries.md`](/scope-boundaries/).
 - **Related harnesses:** `pnpm validate:fixtures` (standalone JWS/schema matrix) and
   `pnpm validate:registry` (implementation registry) — both in §11.
@@ -416,7 +416,7 @@ matrix (including the `attestation` modes, host binding, the removed field, and 
 keyless `keys: []` row), source documents, receipts, abuse reports, status responses, broker metadata
 (including optional `signup_receipt_endpoint` present, omitted, cross-origin, non-HTTPS, userinfo,
 and unknown-property rejection), and provider request/response examples. See
-[`fixtures/README.md`](https://github.com/agentregistrar/spec/blob/cac8ccd7ffab084af83c5edac0926bb618512560/fixtures/README.md).
+[`fixtures/README.md`](https://github.com/agentregistrar/spec/blob/cc9e54cf00e3c794032816c6bb96afb3af2fe1ee/fixtures/README.md).
 
 ### `pnpm validate:registry [path] [--json]`
 

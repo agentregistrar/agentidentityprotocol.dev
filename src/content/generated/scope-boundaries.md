@@ -1,17 +1,17 @@
 ---
 title: "Scope boundaries"
 description: "Identity vs vendor scope boundaries and review checklist for the Agent Identity Protocol (agent-identity-protocol)."
-specTag: "v2.3.1"
+specTag: "v2.4.0"
 wireVersion: "2.0"
-releaseDate: "2026-11-29"
-commit: "cac8ccd7ffab084af83c5edac0926bb618512560"
+releaseDate: "2026-12-04"
+commit: "cc9e54cf00e3c794032816c6bb96afb3af2fe1ee"
 sourcePath: "scope-boundaries.md"
 ---
 
 # Identity vs Vendor Scope Boundaries
 
 - **Status:** Normative scope rulebook. Companion to
-  [`agent-identity-protocol.md`](/spec/v2.3/).
+  [`agent-identity-protocol.md`](/spec/v2.4/).
 
 This document is the rulebook the identity protocol must satisfy. It states what the identity protocol
 owns, what the vendor owns, and the checklist any future change must pass before a new protocol field
