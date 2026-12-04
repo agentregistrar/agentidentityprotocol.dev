@@ -48,7 +48,7 @@ ${schemaLines}
 - [Specification Repository](${SPEC_REPO_URL}): Canonical Markdown specification, JSON Schemas, fixtures, and implementation registry.
 - [Discovery Validator (${NPM_PACKAGE})](${NPM_URL}): CLI and library for validating relying party discovery documents.
 - [Agent Registrar](https://agentregistrar.dev): Reference broker and maintainer of the Agent Identity Protocol.
-- [Agent Registrar Documentation](https://docs.agentregistrar.dev): Product documentation for the reference broker.
+- [Agent Registrar Documentation](https://agentregistrar.dev/docs/): Product documentation for the reference broker.
 `;
 
   return new Response(body, {

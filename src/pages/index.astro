@@ -151,9 +151,8 @@ const validatorCommand = `npx ${NPM_PACKAGE} validate https://example.com/.well-
 
   <h3>JSON Schemas</h3>
   <p>
-    V1 serves all schemas byte-identically from pinned tag <code>{CURRENT_SPEC.tag}</code>; current{" "}
-    <code>$id</code> URIs remain on <code>docs.agentregistrar.dev</code> pending a coordinated
-    specification patch.
+    All schemas are served byte-identically from pinned tag <code>{CURRENT_SPEC.tag}</code> with
+    canonical <code>$id</code> URIs under <code>https://agentidentityprotocol.dev/schemas/</code>.
   </p>
   <table class="schema-table">
     <thead>
