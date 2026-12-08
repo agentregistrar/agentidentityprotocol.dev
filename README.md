@@ -16,7 +16,7 @@ Sync specification content and schemas from a tagged release of `agentregistrar/
 
 ```bash
 pnpm sync:spec --tag v2.3.0
-pnpm sync:spec --local ~/spec --tag v2.3.0
+pnpm sync:spec --local ~/work/spec --tag v2.3.0
 ```
 
 Run type-checking and build the static site (postbuild runs `scripts/check-links.mjs`):

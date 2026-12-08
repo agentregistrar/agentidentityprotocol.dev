@@ -4,7 +4,7 @@
  *
  * Usage:
  *   pnpm sync:spec --tag v2.3.0
- *   pnpm sync:spec --local /home/al/spec --tag v2.3.0
+ *   pnpm sync:spec --local /home/al/work/spec --tag v2.3.0
  *   node scripts/sync-spec.mjs --help
  *
  * Allowed transforms on Markdown (and nothing else):
@@ -111,7 +111,7 @@ function parseArgs(argv) {
     } else if (arg === "--local") {
       const value = argv[i + 1];
       if (!value || value.startsWith("-")) {
-        throw new Error("--local requires a directory path, for example --local /home/al/spec");
+        throw new Error("--local requires a directory path, for example --local /home/al/work/spec");
       }
       options.local = resolve(value);
       i += 1;
